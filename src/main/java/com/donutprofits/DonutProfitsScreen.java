@@ -62,7 +62,7 @@ public class DonutProfitsScreen extends Screen {
     private void select(String module) {
         if (module.equals("Dashboard")) {
             activeModule = "Dashboard";
-            init();
+            clearAndInit();
         } else {
             client.setScreen(new OpportunityScreen(module));
         }
@@ -75,7 +75,11 @@ public class DonutProfitsScreen extends Screen {
         int mouseY,
         float deltaTicks
     ) {
-        renderBackground(context, mouseX, mouseY, deltaTicks);
+        // Draw a solid background without Minecraft's blur.
+        context.fill(
+            0, 0, width, height,
+            0xFF080D14
+        );
 
         int center = width / 2;
         int panelLeft = center - 205;
@@ -84,7 +88,7 @@ public class DonutProfitsScreen extends Screen {
         context.fill(
             panelLeft, 25,
             panelRight, height - 20,
-            0xF00C131D
+            0xFF0C131D
         );
 
         context.fill(

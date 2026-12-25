@@ -6,6 +6,8 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 
+import java.util.List;
+
 public class DonutProfitsScreen extends Screen {
 
     private String activeModule = "Dashboard";
@@ -19,37 +21,42 @@ public class DonutProfitsScreen extends Screen {
         clearChildren();
 
         int center = width / 2;
-        int buttonWidth = 150;
-        int startX = center - 160;
+        int left = center - 160;
 
         addDrawableChild(ButtonWidget.builder(
-            Text.literal("Auction Flips"),
-            button -> select("Auction Flips")
-        ).dimensions(startX, 105, buttonWidth, 25).build());
+            Text.literal("Dashboard"),
+            b -> select("Dashboard")
+        ).dimensions(left, 90, 75, 22).build());
+
+        addDrawableChild(ButtonWidget.builder(
+            Text.literal("Auction"),
+            b -> select("Auction Flips")
+        ).dimensions(left + 80, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Crafts"),
-            button -> select("Crafts")
-        ).dimensions(startX + 170, 105, buttonWidth, 25).build());
+            b -> select("Crafts")
+        ).dimensions(left + 160, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Farmable"),
-            button -> select("Farmable")
-        ).dimensions(startX, 140, buttonWidth, 25).build());
+            b -> select("Farmable")
+        ).dimensions(left + 240, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
-            Text.literal("Order Flips"),
-            button -> select("Order Flips")
-        ).dimensions(startX + 170, 140, buttonWidth, 25).build());
+            Text.literal("Orders"),
+            b -> select("Order Flips")
+        ).dimensions(left + 320, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Close"),
-            button -> close()
-        ).dimensions(center - 60, height - 40, 120, 25).build());
+            b -> close()
+        ).dimensions(center - 45, height - 35, 90, 20).build());
     }
 
     private void select(String module) {
         activeModule = module;
+        init();
     }
 
     @Override
@@ -62,59 +69,77 @@ public class DonutProfitsScreen extends Screen {
         renderBackground(context, mouseX, mouseY, deltaTicks);
 
         int center = width / 2;
+        int panelLeft = center - 205;
+        int panelRight = center + 205;
 
         context.fill(
-            center - 180, 35,
-            center + 180, height - 25,
-            0xF0101720
+            panelLeft, 25,
+            panelRight, height - 20,
+            0xF00C131D
         );
 
         context.fill(
-            center - 180, 35,
-            center + 180, 37,
+            panelLeft, 25,
+            panelRight, 28,
             0xFF35D07F
         );
 
         context.drawCenteredTextWithShadow(
             textRenderer,
             "DONUTPROFITS",
-            center,
-            49,
+            center, 40,
             0xFF35D07F
         );
 
         context.drawCenteredTextWithShadow(
             textRenderer,
-            activeModule.equals("Dashboard")
-                ? "PROFIT OVERVIEW"
-                : activeModule.toUpperCase(),
-            center,
-            78,
+            activeModule.toUpperCase(),
+            center, 70,
             0xFFFFFFFF
         );
 
-        context.drawCenteredTextWithShadow(
+        double total = ProfitHistory.getTotalProfit();
+
+        context.drawTextWithShadow(
             textRenderer,
-            "Your DonutSMP market analyzer",
-            center,
-            190,
+            "RECORDED PROFIT",
+            panelLeft + 20, 130,
             0xFF9AA8B7
         );
 
-        context.drawCenteredTextWithShadow(
+        context.drawTextWithShadow(
             textRenderer,
-            "Price data: Not connected",
-            center,
-            210,
+            String.format("%.2f", total),
+            panelLeft + 20, 145,
+            0xFF35D07F
+        );
+
+        context.drawTextWithShadow(
+            textRenderer,
+            "PROFIT HISTORY",
+            panelLeft + 20, 180,
+            0xFFFFFFFF
+        );
+
+        List<Double> values = ProfitHistory.getHistory()
+            .stream()
+            .map(point -> point.profit)
+            .toList();
+
+        ProfitGraph.render(
+            context,
+            panelLeft + 20,
+            195,
+            365,
+            105,
+            values
+        );
+
+        context.drawTextWithShadow(
+            textRenderer,
+            "Prices are not connected yet.",
+            panelLeft + 20, 315,
             0xFFFFC857
-        );
-
-        context.drawCenteredTextWithShadow(
-            textRenderer,
-            "Graphs and profit calculations coming soon",
-            center,
-            235,
-            0xFF9AA8B7
         );
 
         super.render(context, mouseX, mouseY, deltaTicks);

@@ -30,28 +30,28 @@ public class DonutProfitsScreen extends Screen {
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Auction"),
-            b -> select("Auction Flips")
+            b -> select("Auction Flip")
         ).dimensions(left + 80, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Crafts"),
-            b -> select("Crafts")
+            b -> select("Craft to AH")
         ).dimensions(left + 160, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Farmable"),
-            b -> select("Farmable")
+            b -> select("Farm to AH")
         ).dimensions(left + 240, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Orders"),
-            b -> select("Order Flips")
+            b -> select("Shop to Order")
         ).dimensions(left + 320, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Add Item"),
             b -> client.setScreen(new PriceEntryScreen())
-        ).dimensions(center - 75, 115, 150, 24).build());
+        ).dimensions(center - 75, 125, 150, 24).build());
 
         addDrawableChild(ButtonWidget.builder(
             Text.literal("Close"),
@@ -60,8 +60,12 @@ public class DonutProfitsScreen extends Screen {
     }
 
     private void select(String module) {
-        activeModule = module;
-        init();
+        if (module.equals("Dashboard")) {
+            activeModule = "Dashboard";
+            init();
+        } else {
+            client.setScreen(new OpportunityScreen(module));
+        }
     }
 
     @Override
@@ -99,7 +103,7 @@ public class DonutProfitsScreen extends Screen {
         context.drawCenteredTextWithShadow(
             textRenderer,
             activeModule.toUpperCase(),
-            center, 70,
+            center, 65,
             0xFFFFFFFF
         );
 
@@ -108,21 +112,21 @@ public class DonutProfitsScreen extends Screen {
         context.drawTextWithShadow(
             textRenderer,
             "RECORDED PROFIT",
-            panelLeft + 20, 155,
+            panelLeft + 20, 170,
             0xFF9AA8B7
         );
 
         context.drawTextWithShadow(
             textRenderer,
             String.format("%.2f", total),
-            panelLeft + 20, 170,
+            panelLeft + 20, 185,
             0xFF35D07F
         );
 
         context.drawTextWithShadow(
             textRenderer,
             "PROFIT HISTORY",
-            panelLeft + 20, 195,
+            panelLeft + 20, 215,
             0xFFFFFFFF
         );
 
@@ -134,7 +138,7 @@ public class DonutProfitsScreen extends Screen {
         ProfitGraph.render(
             context,
             panelLeft + 20,
-            210,
+            230,
             365,
             90,
             values

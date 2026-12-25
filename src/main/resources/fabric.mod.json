@@ -1,0 +1,21 @@
+
+{
+  "schemaVersion": 1,
+  "id": "donutprofits",
+  "version": "${version}",
+  "name": "DonutProfits",
+  "description": "A DonutSMP profit calculator and market analyzer.",
+  "authors": ["DonutProfits"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.donutprofits.DonutProfitsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

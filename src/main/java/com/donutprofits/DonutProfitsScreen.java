@@ -49,6 +49,11 @@ public class DonutProfitsScreen extends Screen {
         ).dimensions(left + 320, 90, 75, 22).build());
 
         addDrawableChild(ButtonWidget.builder(
+            Text.literal("Add Item"),
+            b -> client.setScreen(new PriceEntryScreen())
+        ).dimensions(center - 75, 115, 150, 24).build());
+
+        addDrawableChild(ButtonWidget.builder(
             Text.literal("Close"),
             b -> close()
         ).dimensions(center - 45, height - 35, 90, 20).build());
@@ -103,21 +108,21 @@ public class DonutProfitsScreen extends Screen {
         context.drawTextWithShadow(
             textRenderer,
             "RECORDED PROFIT",
-            panelLeft + 20, 130,
+            panelLeft + 20, 155,
             0xFF9AA8B7
         );
 
         context.drawTextWithShadow(
             textRenderer,
             String.format("%.2f", total),
-            panelLeft + 20, 145,
+            panelLeft + 20, 170,
             0xFF35D07F
         );
 
         context.drawTextWithShadow(
             textRenderer,
             "PROFIT HISTORY",
-            panelLeft + 20, 180,
+            panelLeft + 20, 195,
             0xFFFFFFFF
         );
 
@@ -129,17 +134,10 @@ public class DonutProfitsScreen extends Screen {
         ProfitGraph.render(
             context,
             panelLeft + 20,
-            195,
+            210,
             365,
-            105,
+            90,
             values
-        );
-
-        context.drawTextWithShadow(
-            textRenderer,
-            "Prices are not connected yet.",
-            panelLeft + 20, 315,
-            0xFFFFC857
         );
 
         super.render(context, mouseX, mouseY, deltaTicks);
